@@ -2,17 +2,92 @@
 
 {% block content %}
 
-<p>Topic: {{ topic }}</p>
+<style>
+    .topic-header {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+    }
 
-<p>Entries: </p>
-<ul>
+    .topic-title {
+        font-size: 26px;
+        margin: 0;
+        color: #111827;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin: 20px 0 10px;
+        color: #374151;
+    }
+
+    .entries {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .entry-card {
+        background: white;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        border-left: 4px solid #4f46e5;
+        transition: 0.2s;
+    }
+
+    .entry-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(79,70,229,0.15);
+    }
+
+    .entry-date {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 8px;
+    }
+
+    .entry-text {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #1f2937;
+        white-space: pre-line;
+    }
+
+    .empty {
+        padding: 15px;
+        background: #f3f4f6;
+        border-radius: 10px;
+        color: #6b7280;
+    }
+</style>
+
+<div class="topic-header">
+    <h1 class="topic-title">📘 Topic: {{ topic }}</h1>
+</div>
+
+<h2 class="section-title">📝 Entries</h2>
+
+<div class="entries">
+
     {% for entry in entries %}
-    <li>
-        <p>{{ entry.date_added|date:'M d, Y H:i' }}</p>
-        <p>{{ entry.text|linebreaks }}</p>
-    </li>
+        <div class="entry-card">
+            <div class="entry-date">
+                {{ entry.date_added|date:'M d, Y H:i' }}
+            </div>
+
+            <div class="entry-text">
+                {{ entry.text|linebreaks }}
+            </div>
+        </div>
     {% empty %}
-    <li>There are no entries for this topic yet</li>
+        <div class="empty">
+            There are no entries for this topic yet.
+        </div>
     {% endfor %}
-</ul>
+
+</div>
+
 {% endblock content %}

@@ -1,12 +1,68 @@
 {% extends "learning_logs/base.html" %}
+
 {% block content %}
 
-<ul>
-    {% for topic in topics %}
-    <li><a href="{% url 'learning_logs:topic' topic.id %}">{{topic}}</a></li>
-    {% empty %}
-    <li>No topics have been added yet.</li>
-    {% endfor %}
-</ul>
+<style>
+    .topics-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #111827;
+    }
+
+    .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    .topic-card {
+        background: white;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: 0.2s;
+        border: 1px solid transparent;
+    }
+
+    .topic-card:hover {
+        transform: translateY(-3px);
+        border-color: #4f46e5;
+        box-shadow: 0 12px 25px rgba(79,70,229,0.2);
+    }
+
+    .topic-card a {
+        text-decoration: none;
+        font-size: 18px;
+        color: #1f2937;
+        font-weight: bold;
+        display: block;
+    }
+
+    .empty {
+        color: #6b7280;
+        font-size: 16px;
+        padding: 15px;
+        background: #f3f4f6;
+        border-radius: 10px;
+    }
+</style>
+
+<h1 class="topics-title">📚 Topics</h1>
+
+{% if topics %}
+    <div class="topics-grid">
+        {% for topic in topics %}
+            <div class="topic-card">
+                <a href="{% url 'learning_logs:topic' topic.id %}">
+                    {{ topic }}
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty">
+        No topics have been added yet.
+    </div>
+{% endif %}
 
 {% endblock content %}
