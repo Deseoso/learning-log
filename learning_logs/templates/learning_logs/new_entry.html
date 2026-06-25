@@ -1,0 +1,101 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+
+<style>
+    .topic-header {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+    }
+
+    .topic-title {
+        font-size: 26px;
+        margin: 0;
+        color: #111827;
+    }
+
+    .form-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        border-left: 4px solid #4f46e5;
+        max-width: 700px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin: 20px 0 10px;
+        color: #374151;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    }
+
+    .btn {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        background: #4338ca;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #6b7280;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: #111827;
+    }
+</style>
+
+<div class="topic-header">
+    <h1 class="topic-title">📘 {{ topic }}</h1>
+</div>
+
+<h2 class="section-title">➕ Add new entry</h2>
+
+<div class="form-card">
+
+    <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">Add entry</button>
+    </form>
+
+    <a class="back-link" href="{% url 'learning_logs:topic' topic.id %}">
+        ← Back to topic
+    </a>
+
+</div>
+
+{% endblock content %}
