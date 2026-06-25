@@ -1,0 +1,82 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+
+<style>
+    .form-wrapper {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        border: 1px solid #e5e7eb;
+    }
+
+    .form-title {
+        font-size: 26px;
+        margin-bottom: 15px;
+        color: #111827;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    }
+
+    .btn {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        background: #4338ca;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 15px;
+        color: #6b7280;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: #111827;
+    }
+</style>
+
+<div class="form-wrapper">
+    <h1 class="form-title">➕ Add a new topic</h1>
+
+    <form action="{% url 'learning_logs:new_topic' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">Add topic</button>
+    </form>
+
+    <a class="back-link" href="{% url 'learning_logs:topics' %}">
+        ← Back to topics
+    </a>
+</div>
+
+{% endblock content %}
