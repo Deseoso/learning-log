@@ -97,6 +97,7 @@
             <div class="entry-text">
                 {{ entry.text|linebreaks }}
             </div>
+            <p><a href="{% url 'learning_logs:edit_entry' entry.id %}">Edit entry</a></p>
         </div>
     {% empty %}
         <div class="empty">
