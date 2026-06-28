@@ -3,6 +3,12 @@
 {% block content %}
 
 <style>
+    .register-link {
+        text-align: center;
+        margin-top: 18px;
+        color: #6b7280;
+    }
+
     .login-wrapper {
         max-width: 420px;
         margin: 60px auto;
@@ -90,7 +96,10 @@
             <input type="hidden" name="next"
                    value="{% url 'learning_logs:index' %}">
         </form>
-
+        <div class="register-link">
+            Want to register a new account?
+            <a href="{% url 'register' %}">Register</a>
+        </div>
     </div>
 
 </div>
