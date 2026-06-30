@@ -2,6 +2,59 @@
 
 {% block content %}
 
+<style>
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        max-width: 700px;
+        margin: 40px auto;
+        text-align: center;
+    }
+
+    .auth-buttons {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .auth-buttons a {
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+        display: inline-block;
+    }
+
+    /* REGISTER BUTTON */
+    .btn-register {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .btn-register:hover {
+        background: #45a049;
+        box-shadow: 0 0 18px rgba(76, 175, 80, 0.55);
+        transform: translateY(-3px);
+    }
+
+    /* LOGIN BUTTON */
+    .btn-login {
+        background: #2196F3;
+        color: white;
+    }
+
+    .btn-login:hover {
+        background: #1e88e5;
+        box-shadow: 0 0 18px rgba(33, 150, 243, 0.55);
+        transform: translateY(-3px);
+    }
+</style>
+
 <div class="card">
     <h1>📘 Learning Log</h1>
 
@@ -13,6 +66,13 @@
     <p style="margin-top: 20px; color: #666;">
         Start by opening the Topics page from the menu above.
     </p>
+
+    {% if not user.is_authenticated %}
+        <div class="auth-buttons">
+            <a class="btn-register" href="{% url 'register' %}">📋 Register</a>
+            <a class="btn-login" href="{% url 'login' %}">🔐 Log in</a>
+        </div>
+    {% endif %}
 </div>
 
 {% endblock content %}
