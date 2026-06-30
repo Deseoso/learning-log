@@ -8,6 +8,12 @@ from django.http import Http404
 from .models import Topic, Entry
 from .forms import TopicForm, EntryForm
 
+
+def check_topic_owner(request, topic):
+    """Checks if the topic matches the user"""
+    if topic.owner != request.user:
+        raise Http404
+
 def index(request):
     """Home page Learning Log"""
     return render(request, 'learning_logs/index.html')
@@ -23,8 +29,7 @@ def topics(request):
 def topic(request, topic_id):
     """Displays one topic and its notes"""
     topic = Topic.objects.get(id=topic_id)
-    if topic.owner != request.user:
-        raise Http404
+    check_topic_owner(request, topic)
     entries = topic.entry_set.order_by('-date_added')
     context = {'topic': topic, 'entries': entries}
     return render(request, 'learning_logs/topic.html', context)
@@ -67,8 +72,7 @@ def edit_entry(request, entry_id):
     """Edits an existing entry"""
     entry = Entry.objects.get(id=entry_id)
     topic = entry.topic
-    if topic.owner != request.user:
-        raise Http404
+    check_topic_owner(request, topic)
 
     if request.method != 'POST':
         form = EntryForm(instance=entry)
