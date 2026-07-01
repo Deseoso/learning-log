@@ -26,6 +26,10 @@ A simple web application built with Django that helps users track their learning
 
 ---
 
+🌐 Live site: https://learning-log-0hgn.onrender.com
+
+---
+
 ## 📸 Screenshots
 
 ### 🏠 Home page
